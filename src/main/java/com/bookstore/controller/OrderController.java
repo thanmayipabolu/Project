@@ -1,7 +1,10 @@
 package com.bookstore.controller;
 
 import com.bookstore.entity.Order;
+import com.bookstore.entity.OrderStatus;
 import com.bookstore.service.OrderService;
+
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -16,13 +19,29 @@ public class OrderController {
         this.orderService = orderService;
     }
 
-    @PostMapping
-    public Order placeOrder(@RequestParam int userId) {
-        return orderService.placeOrder(userId);
+    // 🔒 ADMIN ONLY
+    @PutMapping("/{orderId}/status")
+    @PreAuthorize("hasRole('ADMIN')")
+    public Order updateStatus(
+            @PathVariable int orderId,
+            @RequestParam OrderStatus status) {
+
+        return orderService.updateOrderStatus(orderId, status);
+    }
+    
+ // ✅ USER PLACES ORDER
+    @PostMapping("/place/{bookId}")
+    @PreAuthorize("hasRole('CUSTOMER')")
+    public Order placeOrder(@PathVariable int bookId) {
+        return orderService.placeOrder(bookId);
     }
 
-    @GetMapping("/user/{userId}")
-    public List<Order> getUserOrders(@PathVariable int userId) {
-        return orderService.getOrdersByUser(userId);
+    // ✅ USER CANCEL ORDER (BEFORE SHIPPED)
+    @PutMapping("/{orderId}/cancel")
+    @PreAuthorize("hasRole('CUSTOMER')")
+    public Order cancelOrder(@PathVariable int orderId) {
+        return orderService.cancelOrder(orderId);
     }
+
+    
 }

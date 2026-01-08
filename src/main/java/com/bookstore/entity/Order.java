@@ -6,17 +6,20 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "orders")
 public class Order {
-
+	
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
     private double totalAmount;
 
-    private String status;
+    @Enumerated(EnumType.STRING)
+    private OrderStatus status;
+
 
     private LocalDateTime orderDate;
-
+   
+    
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;
@@ -38,11 +41,11 @@ public class Order {
         this.totalAmount = totalAmount;
     }
  
-    public String getStatus() {
+    public OrderStatus getStatus() {
         return status;
     }
  
-    public void setStatus(String status) {
+    public void setStatus(OrderStatus status) {
         this.status = status;
     }
  

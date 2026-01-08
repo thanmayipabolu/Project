@@ -5,7 +5,7 @@ import com.bookstore.dto.LoginResponse;
 import com.bookstore.dto.RegisterRequest;
 import com.bookstore.service.AuthService;
 import org.springframework.web.bind.annotation.*;
-
+@CrossOrigin(origins = "http://localhost:4200")
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
